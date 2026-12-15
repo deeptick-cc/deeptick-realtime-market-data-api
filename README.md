@@ -88,7 +88,7 @@ REST 参数写成 `{代码}.{市场}`，例如 `AAPL.US`。WebSocket Topic 写�
 | 请求 | 用途 |
 | --- | --- |
 | `GET /api/v1/time` | 服务器时间。免鉴权，免限流 |
-| `GET /api/v1/quote?symbols=` | 最新价和当日统计。一次 1 个标的 |
+| `GET /api/v1/quote?symbols=` | 最新价和当日统计。逗号分隔，单次最多 100 个 |
 | `GET /api/v1/orderbook?symbol=` | 盘口深度 |
 | `GET /api/v1/trades?symbol=&limit=` | 最近成交 |
 | `GET /api/v1/candles?symbols=&interval=&limit=` | K 线 |
@@ -139,7 +139,7 @@ python examples/python/websocket_example.py
 ## 接入时注意
 
 - 钥匙缺失或无效返回 `1001`。请求头的名字是 `deeptoken`，值是控制台复制的整串。
-- `/api/v1/quote` 一次只能传 1 个代码，传多个返回 `8005`。盘口和成交的参数名是 `symbol`，报价和 K 线是 `symbols`。
+- `/api/v1/quote` 的 `symbols` 用逗号分隔，单次最多 100 个，超过返回 `8005`。盘口和成交的参数名是 `symbol`，报价和 K 线是 `symbols`。
 - 报价不含买卖档。多档盘口用 `/api/v1/orderbook`。
 - 调用额度见 [文档第 7 章](./Deeptick行情API文档.md)，错误码见第 8 章。一次订阅只能是同一种行情类型。
 
