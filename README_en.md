@@ -82,7 +82,7 @@ The tradable list is whatever `GET /api/v1/symbols` returns.
 | Request | Returns |
 | --- | --- |
 | `GET /api/v1/time` | Server time. No auth, no quota |
-| `GET /api/v1/quote?symbols=` | Last price and the session stats. Comma-separated, at most 100 codes |
+| `GET /api/v1/quote?symbols=` | Last price and the session stats. One symbol per call |
 | `GET /api/v1/orderbook?symbol=` | Order book |
 | `GET /api/v1/trades?symbol=&limit=` | Recent trades |
 | `GET /api/v1/candles?symbols=&interval=&limit=` | Candles |
@@ -133,7 +133,7 @@ python examples/python/websocket_example.py
 ## Before you integrate
 
 - A missing or invalid key returns `1001`. The header name is `deeptoken`, and the value is the full key from the console.
-- `/api/v1/quote` takes a comma-separated `symbols` list, at most 100 codes. More than 100 returns `8005`. Order book and trades use `symbol`. Quotes and candles use `symbols`.
+- `/api/v1/quote` accepts one symbol. More than one returns `8005`. Order book and trades use `symbol`. Quotes and candles use `symbols`.
 - Quotes have no bid or ask. The book is `/api/v1/orderbook`.
 - Quotas are in [chapter 7](./Deeptick行情API文档.md). Error codes are in chapter 8. One subscribe accepts a single topic type.
 
